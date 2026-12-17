@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WPS 授权回调 - 大圣利润自动核算</title>
+<style>
+body{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f4f7fc;color:#18243a;margin:0;padding:28px}
+main{max-width:680px;margin:8vh auto;background:#fff;border:1px solid #e2e9f4;border-radius:18px;padding:28px;box-shadow:0 12px 35px #1d3b6812}
+h1{font-size:23px}p{line-height:1.7;color:#52627b}
+.code{word-break:break-all;background:#f3f6fb;padding:14px;border-radius:10px;font-family:ui-monospace,monospace}
+button{border:0;border-radius:9px;padding:11px 18px;background:#246bdb;color:white;font-size:15px;cursor:pointer;margin:10px 8px 0 0}
+.note{font-size:13px;color:#71809a}
+</style></head><body><main>
+<h1>大圣利润自动核算 · WPS 授权回调</h1>
+<p id="status">正在读取授权结果……</p>
+<div id="result" hidden><p>授权码（有效期约 5 分钟）：</p><div class="code" id="code"></div><button id="copy">复制授权码</button></div>
+<p class="note">此页面只显示临时授权码，不会要求你输入 APPKEY、APPSECRET 或访问令牌。请勿把授权码发给他人。完成复制后，回到本地授权程序继续。</p>
+</main><script>
+const params=new URLSearchParams(location.search);
+const code=params.get("code");
+const error=params.get("error")||params.get("errcode");
+const status=document.getElementById("status");
+if(code){status.textContent="已收到金山文档授权回调。请复制授权码并粘贴到本地程序。";document.getElementById("code").textContent=code;document.getElementById("result").hidden=false;}
+else if(error){status.textContent="授权未完成："+error;}
+else{status.textContent="此页面用于接收金山文档 OAuth 授权回调。尚未收到授权码。";}
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);document.getElementById("copy").textContent="已复制";}catch(e){document.getElementById("copy").textContent="请手动复制上方授权码";}});
+</script></body></html>
